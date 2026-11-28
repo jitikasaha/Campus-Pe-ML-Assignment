@@ -353,9 +353,16 @@ export const AnalyzeView: React.FC<AnalyzeViewProps> = ({ onAnalyze, sampleData 
                       >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', marginBottom: '6px' }}>
                           <div>
-                            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
-                              {req.req_type} • {req.priority}
-                            </span>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+                                {req.req_type} • {req.priority}
+                              </span>
+                              {((req.matched_items && req.matched_items.length > 0) || (req.missing_items && req.missing_items.length > 0)) && (
+                                <span style={{ fontSize: '0.72rem', fontWeight: 600, background: 'var(--bg-subtle)', border: '1px solid var(--border-color)', color: 'var(--text-main)', padding: '1px 6px', borderRadius: '4px' }}>
+                                  Target: {(req.matched_items && req.matched_items.length > 0 ? req.matched_items : req.missing_items).join(', ')}
+                                </span>
+                              )}
+                            </div>
                             <div style={{ fontWeight: 600, fontSize: '0.875rem', color: 'var(--text-main)', marginTop: '2px' }}>
                               "{req.requirement_text}"
                             </div>

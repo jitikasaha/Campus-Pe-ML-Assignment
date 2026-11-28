@@ -108,6 +108,23 @@ SKILL_SUBSUMPTION_MAP: Dict[str, List[str]] = {
     "Mobile Development": [
         "Android", "iOS", "React Native", "Flutter", "Swift", "Kotlin"
     ],
+
+    # CS Fundamentals & Paradigms (Inherited via core programming languages)
+    "OOP": [
+        "Java", "C++", "Python", "C#", "TypeScript", "Kotlin", "Swift", "PHP", "Scala", "Ruby"
+    ],
+    "Object-Oriented Programming": [
+        "Java", "C++", "Python", "C#", "TypeScript", "Kotlin", "Swift", "PHP", "Scala", "Ruby"
+    ],
+    "Data Structures": [
+        "Java", "C++", "C", "Python", "Go", "DSA", "Algorithms"
+    ],
+    "Data Structures and Algorithms": [
+        "Java", "C++", "C", "Python", "Go", "DSA", "Algorithms"
+    ],
+    "DSA": [
+        "Java", "C++", "C", "Python", "Go", "Data Structures", "Algorithms"
+    ],
 }
 
 # Reverse Mapping: Child -> Set of Parents

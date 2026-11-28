@@ -311,7 +311,9 @@ with tab_analyze:
                         else:
                             st_badge = "badge-status-notmet"
 
-                        with st.expander(f"{status.upper()} | {r.get('req_type')} | {r.get('requirement_text')[:65]}...", expanded=(status != STATUS_MET)):
+                        targets = r.get("matched_items") or r.get("missing_items") or []
+                        target_str = f" [Target: {', '.join(targets)}]" if targets else ""
+                        with st.expander(f"{status.upper()} | {r.get('req_type')}{target_str} | {r.get('requirement_text')[:65]}...", expanded=(status != STATUS_MET)):
                             st.markdown(f"**Requirement**: {r.get('requirement_text')}")
                             st.markdown(f"**Priority**: {r.get('priority')} | **Status**: <span class='{st_badge}'>{status}</span>", unsafe_allow_html=True)
                             st.markdown(f"**Assessment Grounding**: {r.get('reason')}")
