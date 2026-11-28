@@ -241,6 +241,16 @@ c:\Visual Studio\Campus_Pe/
 
 ## Setup & Execution Guide
 
+### Dependencies & System Requirements
+- **Python Runtime**: Python 3.10+ (tested and verified on Python 3.12 and 3.13).
+- **Core Machine Learning**: `scikit-learn>=1.5.0`, `numpy>=1.26.0`, `pandas>=2.2.0`, `joblib>=1.3.0`.
+- **Document & Text Parsing**: `pypdf>=5.0.0`, `regex>=2024.0.0`.
+- **API & Serving**: `fastapi>=0.110.0`, `uvicorn>=0.28.0`, `python-multipart>=0.0.9`, `pydantic>=2.6.0`.
+- **Frontend Stack**: React 19, TypeScript, Vite (pre-compiled into `frontend/dist/` for immediate offline serving via FastAPI without needing Node.js installed).
+- **Alternative UI Runner**: `streamlit>=1.32.0`.
+- **Evaluation & Visualizations**: `matplotlib>=3.8.0`, `seaborn>=0.13.0`, `pytest>=8.0.0`.
+- **Zero External API Mandate**: 100% offline local inference on CPU. No OpenAI, Gemini, cloud APIs, or pretrained model downloads required.
+
 ### 1. Environment Setup
 ```bash
 # Clone or navigate to the workspace
@@ -284,6 +294,26 @@ Open **`http://localhost:8501`**.
   ```bash
   python scripts/verify_system.py
   ```
+
+---
+
+## Assumptions & Operating Principles
+
+1. **Document Language & Encoding**: Resumes and Job Descriptions are authored in English and provided as UTF-8 plain text or digital PDFs containing an extractable text stream.
+2. **Deterministic Evidence Priority**: Statistical scoring must never hallucinate technical qualifications. If an affirmative claim is absent from the resume text, the requirement status remains `Unverified` or `Confirmed Shortfall`.
+3. **Experience Duration Conservative Bound**: Stated experience durations are mapped chronologically. When tenure duration is omitted for a skill, MatchLens marks it as `Unverified` rather than penalizing it as an explicit shortfall or inventing duration credit.
+4. **Hierarchical Technology Subsumption**: Mastery of a specialized dialect (e.g. `PostgreSQL` or `MySQL`) satisfies general parent category requirements (`SQL`), and modern compiled languages (`Java`, `C++`) satisfy foundations (`OOP`, `Data Structures`).
+5. **Fairness & Demographic Invariance**: Candidate suitability must be completely invariant to non-job factors: name, gender, nationality, email domain, phone numbers, and physical location are scrubbed prior to semantic matching.
+6. **Soft Skills Boundary**: Qualitative conversational phrases (*"team player"*, *"fast-paced environment"*, *"good communication"*) are separated into qualitative requirements and excluded from technical ML scoring.
+
+---
+
+## Limitations & Edge Cases
+
+1. **Scanned / Image-Only PDFs**: The built-in parser uses `pypdf` for fast, lightweight in-memory digital text extraction (<5 ms). Image-only or rasterized scanned PDFs lack a digital text layer and trigger an informative warning prompting the user to paste plain text or use an OCR-processed document. Direct scan OCR requires an external Tesseract binary.
+2. **Sub-Monthly Fractional Tenure**: Overlapping internships and freelance gigs within the same calendar year are merged conservatively at the yearly level to prevent duplicate tenure inflation. An interval-tree exact date scheduler is planned for fractional-month multi-client consulting.
+3. **Uncataloged Tool Surfacing**: Novel tools or internal framework names not present in the pre-compiled vocabulary are parsed via syntactic sentence clauses and surfaced with `is_unknown_skill: true`, highlighting them for human recruiter verification rather than silently dropping them.
+4. **Non-Standard Date Notations**: Unconventional date formats (e.g., Roman numerals or regional calendar years) require standardization into standard calendar years or Gregorian month-year pairs.
 
 ---
 
