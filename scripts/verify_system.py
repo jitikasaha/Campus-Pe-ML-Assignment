@@ -33,10 +33,18 @@ assert len(direct_res["matched_skills"]) == len(api_res["matched_skills"]), "Mat
 print("API & Python predict() agreement verified! Score:", direct_res["matching_score"], "Verdict:", direct_res["suitability"])
 
 # 3. Test PDF Upload endpoint
-with open("CampusPe_AI_ML_Assignment.pdf", "rb") as f:
-    pdf_bytes = f.read()
+from pypdf import PdfWriter
+if os.path.exists("CampusPe_AI_ML_Assignment.pdf"):
+    with open("CampusPe_AI_ML_Assignment.pdf", "rb") as f:
+        pdf_bytes = f.read()
+else:
+    writer = PdfWriter()
+    writer.add_blank_page(width=200, height=200)
+    buf = io.BytesIO()
+    writer.write(buf)
+    pdf_bytes = buf.getvalue()
 
-resp = client.post("/api/upload-pdf", files={"file": ("CampusPe_AI_ML_Assignment.pdf", pdf_bytes, "application/pdf")})
+resp = client.post("/api/upload-pdf", files={"file": ("test_resume.pdf", pdf_bytes, "application/pdf")})
 assert resp.status_code == 200, f"PDF upload failed with status {resp.status_code}"
 pdf_data = resp.json()
 print("PDF Upload endpoint verified! Extracted text length:", len(pdf_data["text"]), "Pages:", pdf_data["num_pages"])

@@ -25,106 +25,138 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Custom Styling: Restrained Light Palette & Clean Typography
+# Custom Styling: Restrained Light Palette & Clean Typography (MatchLens Warm Editorial)
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
     
     html, body, [class*="css"] {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-        color: #1e293b;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #1c1917;
     }
     
     .stApp {
-        background-color: #f8fafc;
+        background-color: #fbf9f4;
     }
     
     .main-header {
-        border-bottom: 1px solid #e2e8f0;
-        padding-bottom: 1rem;
-        margin-bottom: 1.5rem;
+        border-bottom: 1px solid #ece7dc;
+        padding-bottom: 1.25rem;
+        margin-bottom: 1.75rem;
     }
     
     .card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 8px;
-        padding: 1.25rem;
-        margin-bottom: 1rem;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        border: 1px solid #ece7dc;
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-bottom: 1.25rem;
+        box-shadow: 0 4px 20px -2px rgba(28, 25, 23, 0.04);
+    }
+    
+    .brand-logo-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        background-color: #f97316;
+        padding: 4px 8px;
+        border-radius: 9999px;
+    }
+    
+    .brand-dot {
+        width: 4px;
+        height: 4px;
+        background-color: #ffffff;
+        border-radius: 50%;
+        display: inline-block;
     }
     
     .badge-suitable {
-        background-color: #dcfce7;
-        color: #15803d;
-        padding: 4px 12px;
+        background-color: #ecfdf5;
+        color: #047857;
+        padding: 4px 14px;
         border-radius: 9999px;
         font-weight: 600;
-        font-size: 0.875rem;
+        font-size: 0.85rem;
+        border: 1px solid #a7f3d0;
         display: inline-block;
     }
     
     .badge-partial {
-        background-color: #fef9c3;
-        color: #854d0e;
-        padding: 4px 12px;
+        background-color: #fffbeb;
+        color: #b45309;
+        padding: 4px 14px;
         border-radius: 9999px;
         font-weight: 600;
-        font-size: 0.875rem;
+        font-size: 0.85rem;
+        border: 1px solid #fde68a;
         display: inline-block;
     }
     
     .badge-unsuitable {
-        background-color: #fee2e2;
+        background-color: #fef2f2;
         color: #b91c1c;
-        padding: 4px 12px;
+        padding: 4px 14px;
         border-radius: 9999px;
         font-weight: 600;
-        font-size: 0.875rem;
+        font-size: 0.85rem;
+        border: 1px solid #fecaca;
         display: inline-block;
     }
     
     .badge-status-met {
         background-color: #ecfdf5;
         color: #047857;
-        padding: 2px 8px;
-        border-radius: 4px;
+        padding: 3px 10px;
+        border-radius: 9999px;
         font-weight: 600;
-        font-size: 0.75rem;
+        font-size: 0.725rem;
+        border: 1px solid #a7f3d0;
     }
     
     .badge-status-shortfall {
         background-color: #fef2f2;
         color: #b91c1c;
-        padding: 2px 8px;
-        border-radius: 4px;
+        padding: 3px 10px;
+        border-radius: 9999px;
         font-weight: 600;
-        font-size: 0.75rem;
+        font-size: 0.725rem;
+        border: 1px solid #fecaca;
     }
     
     .badge-status-unverified {
-        background-color: #f0fdf4;
-        color: #475569;
-        background-color: #f1f5f9;
-        padding: 2px 8px;
-        border-radius: 4px;
+        background-color: #f5f2eb;
+        color: #57534e;
+        padding: 3px 10px;
+        border-radius: 9999px;
         font-weight: 600;
-        font-size: 0.75rem;
+        font-size: 0.725rem;
+        border: 1px solid #e7e2d7;
     }
 
     .badge-status-notmet {
-        background-color: #fef2f2;
-        color: #991b1b;
-        padding: 2px 8px;
-        border-radius: 4px;
+        background-color: #fff1f2;
+        color: #be123c;
+        padding: 3px 10px;
+        border-radius: 9999px;
         font-weight: 600;
-        font-size: 0.75rem;
+        font-size: 0.725rem;
+        border: 1px solid #fecdd3;
     }
     
     .score-circle {
-        font-size: 2.5rem;
-        font-weight: 700;
-        color: #0f172a;
+        font-family: 'Newsreader', Georgia, serif;
+        font-size: 3rem;
+        font-weight: 500;
+        color: #1c1917;
+        letter-spacing: -0.03em;
+    }
+    
+    button[kind="primary"] {
+        background-color: #18181b !important;
+        color: #ffffff !important;
+        border-radius: 9999px !important;
+        border: none !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -159,11 +191,23 @@ SAMPLE_RESUME = (
 
 # Header
 st.markdown("""
-<div class="main-header">
-    <h1 style="margin: 0; font-size: 1.8rem; font-weight: 700; color: #0f172a;">MatchLens</h1>
-    <p style="margin: 4px 0 0 0; color: #64748b; font-size: 0.95rem;">
-        Intelligent Candidate-Job Suitability and Evidence Engine • Offline ML Pipeline
-    </p>
+<div class="main-header" style="display: flex; align-items: center; justify-content: space-between;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="brand-logo-pill">
+            <span class="brand-dot"></span>
+            <span class="brand-dot"></span>
+            <span class="brand-dot"></span>
+        </div>
+        <div>
+            <h1 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 2rem; font-weight: 500; color: #1c1917; letter-spacing: -0.02em;">MatchLens</h1>
+            <p style="margin: 2px 0 0 0; color: #78716c; font-size: 0.85rem;">
+                Auditable Candidate-Job Suitability & Evidence Engine • Local Offline Machine Learning
+            </p>
+        </div>
+    </div>
+    <div style="background: #18181b; color: #ffffff; padding: 6px 14px; border-radius: 9999px; font-size: 0.8rem; font-weight: 600;">
+        100% Offline Local ML ↗
+    </div>
 </div>
 """, unsafe_allow_html=True)
 
