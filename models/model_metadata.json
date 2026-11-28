@@ -1,0 +1,20 @@
+{
+  "model_architecture": "GradientBoostingClassifier",
+  "n_estimators": 100,
+  "max_depth": 4,
+  "features": [
+    "mandatory_coverage",
+    "preferred_coverage",
+    "mandatory_shortfall_count",
+    "mandatory_unverified_count",
+    "experience_years_ratio",
+    "qualification_match",
+    "coursework_only_flag",
+    "negated_skills_count",
+    "matched_skills_count",
+    "tfidf_cosine_sim"
+  ],
+  "vocab_version": "2026.1.0",
+  "created_at": "2026-11-28",
+  "test_macro_f1": 0.9221
+}

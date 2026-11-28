@@ -1,0 +1,254 @@
+{
+  "split_summary": {
+    "train_pairs": 151,
+    "val_pairs": 26,
+    "test_pairs": 28,
+    "held_out_pairs": 51,
+    "total_pairs": 256
+  },
+  "model_comparison": {
+    "baseline": {
+      "name": "Keyword Overlap Baseline (Jaccard)",
+      "test_macro_f1": 0.1754,
+      "false_suitable_rate": 0.0,
+      "false_suitable_fraction": "0/10",
+      "metrics": {
+        "macro_f1": 0.1754,
+        "false_suitable_rate": 0.0,
+        "false_suitable_fraction": "0/10",
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            0
+          ]
+        ],
+        "per_class": {
+          "Unsuitable": {
+            "precision": 0.3571,
+            "recall": 1.0,
+            "f1": 0.5263
+          },
+          "Partially Suitable": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Suitable": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    },
+    "logistic_regression": {
+      "name": "Logistic Regression (L2)",
+      "val_macro_f1": 1.0,
+      "test_macro_f1": 1.0,
+      "false_suitable_rate": 0.0,
+      "false_suitable_fraction": "0/10",
+      "metrics": {
+        "macro_f1": 1.0,
+        "false_suitable_rate": 0.0,
+        "false_suitable_fraction": "0/10",
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            10
+          ]
+        ],
+        "per_class": {
+          "Unsuitable": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "Partially Suitable": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "Suitable": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    "random_forest": {
+      "name": "Random Forest (100 trees, max_depth=6)",
+      "val_macro_f1": 1.0,
+      "test_macro_f1": 0.9221,
+      "false_suitable_rate": 0.0,
+      "false_suitable_fraction": "0/10",
+      "metrics": {
+        "macro_f1": 0.9221,
+        "false_suitable_rate": 0.0,
+        "false_suitable_fraction": "0/10",
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            2
+          ],
+          [
+            0,
+            0,
+            10
+          ]
+        ],
+        "per_class": {
+          "Unsuitable": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "Partially Suitable": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "Suitable": {
+            "precision": 0.8333,
+            "recall": 1.0,
+            "f1": 0.9091
+          }
+        }
+      }
+    },
+    "gradient_boosting": {
+      "name": "Gradient Boosting (Selected, lr=0.08, max_depth=4)",
+      "train_macro_f1": 1.0,
+      "val_macro_f1": 0.9602,
+      "test_macro_f1": 0.9221,
+      "false_suitable_rate": 0.0,
+      "false_suitable_fraction": "0/10",
+      "metrics": {
+        "macro_f1": 0.9221,
+        "false_suitable_rate": 0.0,
+        "false_suitable_fraction": "0/10",
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            2
+          ],
+          [
+            0,
+            0,
+            10
+          ]
+        ],
+        "per_class": {
+          "Unsuitable": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "Partially Suitable": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "Suitable": {
+            "precision": 0.8333,
+            "recall": 1.0,
+            "f1": 0.9091
+          }
+        }
+      }
+    }
+  },
+  "ablation_study": {
+    "description": "Removed mandatory requirement evidence features (mandatory_coverage, mandatory_shortfall_count, mandatory_unverified_count, negated_skills_count).",
+    "full_model_macro_f1": 0.9221,
+    "ablated_model_macro_f1": 0.9327,
+    "macro_f1_delta": 0.0106,
+    "full_false_suitable_rate": 0.0,
+    "ablated_false_suitable_rate": 0.0
+  },
+  "held_out_evaluation": {
+    "role_family": "Mobile & Cybersecurity (Held-out from training)",
+    "sample_count": 51,
+    "macro_f1": 0.9608,
+    "false_suitable_rate": 0.0,
+    "metrics": {
+      "macro_f1": 0.9608,
+      "false_suitable_rate": 0.0,
+      "false_suitable_fraction": "0/17",
+      "confusion_matrix": [
+        [
+          17,
+          0,
+          0
+        ],
+        [
+          1,
+          16,
+          0
+        ],
+        [
+          0,
+          1,
+          16
+        ]
+      ],
+      "per_class": {
+        "Unsuitable": {
+          "precision": 0.9444,
+          "recall": 1.0,
+          "f1": 0.9714
+        },
+        "Partially Suitable": {
+          "precision": 0.9412,
+          "recall": 0.9412,
+          "f1": 0.9412
+        },
+        "Suitable": {
+          "precision": 1.0,
+          "recall": 0.9412,
+          "f1": 0.9697
+        }
+      }
+    }
+  },
+  "latency_benchmark": {
+    "median_ms": 5.24,
+    "p95_ms": 5.93,
+    "iterations": 100,
+    "measurement_conditions": "Local single-core CPU execution, Python 3.13, offline feature extraction and inference."
+  }
+}
